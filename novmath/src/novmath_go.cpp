@@ -62,14 +62,14 @@ static inline dmVMath::Vector3 QuatToEuler(dmVMath::Quat q) {
 
 #define GO_GET_PROP_R(propertyname, get_prop)                                  \
   int GO_Get##propertyname##R(lua_State *L) {                                  \
-    dmGameObject::Instance *instance = dmScript::CheckGOInstance(L, 1);        \
+    dmGameObject::HInstance instance = dmScript::CheckGOInstance(L, 1);        \
     dmVMath::Vector3 value = get_prop(instance);                               \
     return PushV3R(L, value);                                                  \
   }
 
 #define GO_SET_PROP_R(propertyname, set_prop)                                  \
   int GO_Set##propertyname##R(lua_State *L) {                                  \
-    dmGameObject::Instance *instance = dmScript::CheckGOInstance(L, 1);        \
+    dmGameObject::HInstance instance = dmScript::CheckGOInstance(L, 1);        \
     dmVMath::Vector3 value = CheckV3R(L, 2);                                   \
     set_prop(instance, value);                                                 \
     return 0;                                                                  \
@@ -77,14 +77,14 @@ static inline dmVMath::Vector3 QuatToEuler(dmVMath::Quat q) {
 
 #define GO_GET_PROP_T(propertyname, get_prop)                                  \
   int GO_Get##propertyname##T(lua_State *L) {                                  \
-    dmGameObject::Instance *instance = dmScript::CheckGOInstance(L, 1);        \
+    dmGameObject::HInstance instance = dmScript::CheckGOInstance(L, 1);        \
     dmVMath::Vector3 value = get_prop(instance);                               \
     return PushV3T(L, 2, value);                                               \
   }
 
 #define GO_SET_PROP_T(propertyname, set_prop)                                  \
   int GO_Set##propertyname##T(lua_State *L) {                                  \
-    dmGameObject::Instance *instance = dmScript::CheckGOInstance(L, 1);        \
+    dmGameObject::HInstance instance = dmScript::CheckGOInstance(L, 1);        \
     dmVMath::Vector3 value = CheckV3T(L, 2);                                   \
     set_prop(instance, value);                                                 \
     return 0;                                                                  \
@@ -92,7 +92,7 @@ static inline dmVMath::Vector3 QuatToEuler(dmVMath::Quat q) {
 
 #define GO_GET_PROP_N(propertyname, n, get_prop)                               \
   int GO_Get##propertyname##n(lua_State *L) {                                  \
-    dmGameObject::Instance *instance = dmScript::CheckGOInstance(L, 1);        \
+    dmGameObject::HInstance instance = dmScript::CheckGOInstance(L, 1);        \
     lua_Number value = get_prop(instance).get##n();                            \
     lua_pushnumber(L, value);                                                  \
     return 1;                                                                  \
@@ -100,7 +100,7 @@ static inline dmVMath::Vector3 QuatToEuler(dmVMath::Quat q) {
 
 #define GO_SET_PROP_N(propertyname, n, get_prop, set_prop)                     \
   int GO_Set##propertyname##n(lua_State *L) {                                  \
-    dmGameObject::Instance *instance = dmScript::CheckGOInstance(L, 1);        \
+    dmGameObject::HInstance instance = dmScript::CheckGOInstance(L, 1);        \
     lua_Number value = luaL_checknumber(L, 2);                                 \
     dmVMath::Vector3 temp = get_prop(instance);                                \
     temp.set##n(value);                                                        \
